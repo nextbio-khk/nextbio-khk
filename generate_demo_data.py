@@ -42,7 +42,13 @@ B2 = ['카페','커피','로스터리','베이커리','브런치','티하우스'
 UPTAE = ['음식점업','도소매','제조업','휴게음식점','카페','도매 및 소매업','농작물재배','서비스업']
 def fname(): return random.choice(SUR) + random.choice(GIV)
 def bname(): return random.choice(['(주)','','','㈜']) + random.choice(B1) + random.choice(B2)
-def phone(): return f"010-{random.randint(2000,9999)}-{random.randint(1000,9999)}"
+_ph_used = set()
+def phone():
+    # 진짜 번호와 절대 안 겹치게 '8'로 시작하는 11자리 가짜 번호 (010 아님 → 대시보드에 숫자 그대로 표시).
+    while True:
+        p = "8" + "".join(random.choice("0123456789") for _ in range(10))
+        if p not in _ph_used:
+            _ph_used.add(p); return p
 
 _used = set()
 def mkid(base):
