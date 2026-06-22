@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+
+# 대시보드 캐시 (자동 생성)
+*.cache.pkl
+
+# Streamlit
+.streamlit/
+
+# 백업/임시
+*.bak
+*_backup_*.py
+~$*.xlsx
